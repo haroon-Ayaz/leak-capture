@@ -1,0 +1,57 @@
+solution
+{
+    active true;
+    coupled true;
+    transient yes;
+    cellValueSourceCorrection off;
+    maxCo 0.5;
+    interpolationSchemes { rho.water cell; U.water cellPoint; mu.water cell; }
+    averagingMethod basic;
+    integrationSchemes { U Euler; }
+    sourceTerms { schemes { U semiImplicit 1; } }
+}
+constantProperties { rho0 @rho; alphaMax 0.63; }
+subModels
+{
+    particleForces { ErgunWenYuDrag { alphac alpha.water; } gravity; }
+    injectionModels
+    {
+        feed
+        {
+            @feed
+            parcelBasisType fixed; minParticlesPerParcel 1e-9;
+            nParticle @weight;
+            massTotal 0;
+            SOI 0;
+            sizeDistribution { type fixedValue; fixedValueDistribution { value @dp; } }
+        }
+    }
+    dispersionModel none;
+    patchInteractionModel localInteraction;
+    localInteractionCoeffs
+    {
+        patches
+        (
+            wall { type rebound; e 0.9; mu 0; }
+            "(leak|inlet|outlet)" { type escape; }
+        );
+    }
+    surfaceFilmModel none;
+    packingModel implicit;
+    implicitCoeffs
+    {
+        alphaMin 1e-9;
+        rhoMin 1;
+        applyLimiting true;
+        applyGravity false;
+        particleStressModel { type HarrisCrighton; alphaPacked 0.63; pSolid 5; beta 2; eps 1e-2; }
+    }
+    dampingModel relaxation;
+    relaxationCoeffs { timeScaleModel { type nonEquilibrium; alphaPacked 0.63; e 0.9; } }
+    isotropyModel none;
+    stochasticCollisionModel none;
+}
+cloudFunctions
+{
+    hits { type particlePostProcessing; patches (leak outlet inlet); maxStoredParcels 500000; }
+}

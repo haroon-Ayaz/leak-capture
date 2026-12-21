@@ -1,0 +1,85 @@
+castellatedMesh true;
+snap true;
+addLayers true;
+geometry
+{
+    pipe.stl
+    {
+        type triSurfaceMesh;
+        name pipe;
+        regions
+        {
+            inlet { name inlet; }
+            outlet { name outlet; }
+            wall { name wall; }
+            leak { name leak; }
+        }
+    }
+    jet { type searchableBox; min @lo; max @hi; }
+}
+castellatedMeshControls
+{
+    maxLocalCells 2000000;
+    maxGlobalCells 4000000;
+    minRefinementCells 0;
+    nCellsBetweenLevels 3;
+    features ();
+    refinementSurfaces
+    {
+        pipe
+        {
+            level (0 0);
+            regions
+            {
+                wall { level (0 0); patchInfo { type wall; } }
+                leak { level (4 4); patchInfo { type patch; } }
+                inlet { level (0 0); patchInfo { type patch; } }
+                outlet { level (0 0); patchInfo { type patch; } }
+            }
+        }
+    }
+    resolveFeatureAngle 30;
+    refinementRegions
+    {
+        jet { mode inside; levels ((1e15 4)); }
+    }
+    locationInMesh (-0.0217 0.0011 0.0021);
+    allowFreeStandingZoneFaces true;
+}
+snapControls
+{
+    nSmoothPatch 3;
+    tolerance 1.5;
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 10;
+    implicitFeatureSnap true;
+    explicitFeatureSnap false;
+    multiRegionFeatureSnap true;
+}
+addLayersControls
+{
+    relativeSizes true;
+    layers { wall { nSurfaceLayers 2; } }
+    expansionRatio 1.2;
+    finalLayerThickness 0.35;
+    minThickness 0.08;
+    nGrow 0;
+    featureAngle 55;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 35;
+}
+meshQualityControls
+{
+    #includeEtc "caseDicts/mesh/generation/meshQualityDict.cfg"
+    nSmoothScale 4;
+    errorReduction 0.75;
+}
+mergeTolerance 1e-7;

@@ -1,0 +1,13 @@
+ddtSchemes { default @time; }
+gradSchemes { default Gauss linear; grad(U) cellLimited Gauss linear 1; }
+divSchemes
+{
+    default @bounded Gauss upwind;
+    div(phi,U) bounded Gauss linearUpwind grad(U);
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+    div(((alpha.water*nuEff.water)*dev2(T(grad(U.water))))) Gauss linear;
+}
+laplacianSchemes { default Gauss linear limited 0.5; }
+interpolationSchemes { default linear; }
+snGradSchemes { default limited 0.5; }
+wallDist { method meshWave; }

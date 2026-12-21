@@ -1,0 +1,25 @@
+check,value,unit,criterion,status
+coarse mesh,17036,cells,checkMesh,PASS
+coarse water,1.3422615959561385e-05,%,<0.5,PASS
+medium mesh,38040,cells,checkMesh,PASS
+medium water,1.5077747212600538e-05,%,<0.5,PASS
+fine mesh,81344,cells,checkMesh,PASS
+fine water,2.91801750901546e-06,%,<0.5,PASS
+ke water,4.2987772138664286e-05,%,<0.5,PASS
+near-hole velocity relative L2,2.451448792811173,%,model sensitivity,INFO
+fast water,1.2546521298299515e-05,%,<0.5,PASS
+slowWarm water,0.003068725537394959,%,<0.5,PASS
+orifice Cd,0.712732323425886,1,sharp and short pipe references 0.60 and 0.82,INFO
+leak apparent order,0.16668497782184416,1,nominal spacing ratio 4/3,INFO
+leak fine GCI,47.654821292320676,%,"observed order, caution if outside 0.5 to 2",INFO
+leak fine GCI fixed order,7.022498808260588,%,first order sensitivity,INFO
+dp apparent order,13.696196719386153,1,nominal spacing ratio 4/3,INFO
+dp fine GCI,0.0014622753447474247,%,"observed order, caution if outside 0.5 to 2",INFO
+dp fine GCI fixed order,0.22121152796705795,%,first order sensitivity,INFO
+settling 50 um,0.7739093651375928,%,<2,PASS
+settling 500 um,0.0010700855801903941,%,<2,PASS
+particle: max mass imbalance,1.826156185131422e-08,%,<1,PASS
+particle: sweep rows,24,cases,configured matrix,INFO
+particle: repeats,2,cases,two,PASS
+particle: max repeat spread,0.06111111111111109,percentage points,range,INFO
+particle: window drift,0,cases,split-window diagnostic,INFO

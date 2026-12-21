@@ -1,0 +1,8 @@
+solvers
+{
+    p { solver GAMG; tolerance 1e-8; relTol 0.02; smoother GaussSeidel; }
+    pFinal { $p; relTol 0; tolerance 1e-7; }
+    "(U|k|omega|epsilon|kinematicCloud:alpha).*" { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-8; relTol 0.05; }
+}
+SIMPLE { nNonOrthogonalCorrectors 0; }
+PIMPLE { nOuterCorrectors 1; nCorrectors 2; momentumPredictor yes; nNonOrthogonalCorrectors 0; }

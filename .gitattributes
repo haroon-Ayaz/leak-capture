@@ -1,0 +1,6 @@
+*.npz binary
+*.png binary
+*.csv text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+cad/*.step -whitespace

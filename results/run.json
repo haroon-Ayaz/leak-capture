@@ -1,0 +1,208 @@
+{
+  "geometry": {
+    "D": 0.1,
+    "t": 0.008,
+    "d": 0.003,
+    "upstream_D": 10,
+    "downstream_D": 5,
+    "stub_d": 5,
+    "nu": 1e-06,
+    "rho": 1000,
+    "pressure": 300000
+  },
+  "particles": {
+    "density": 1200,
+    "parcels_per_second": 12000,
+    "gravity": -9.81
+  },
+  "sweep": {
+    "diameter_um": [
+      50,
+      200,
+      500,
+      1000
+    ],
+    "U": [
+      0.3,
+      1.0,
+      2.0
+    ],
+    "loadings": {
+      "low": 1e-07,
+      "high": 0.005
+    }
+  },
+  "environment": {
+    "platform": "RunPod Secure Cloud",
+    "cpu": "AMD EPYC 9554",
+    "vCPU": 16,
+    "cgroup_cores": 13.6,
+    "ram_GiB": 28.87,
+    "gpu": "RTX 5090",
+    "GPU_MiB": 32607,
+    "OS": "Ubuntu 22.04",
+    "openfoam": "2312.260127-2",
+    "FreeCAD": "0.19.2",
+    "MPI": "4.1.2",
+    "CuPy": "14.3.0",
+    "CUDA": "12.8",
+    "image": "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04"
+  },
+  "parameters": {
+    "water_C": 20,
+    "inlet_intensity": 0.05,
+    "length_scale_D": 0.07,
+    "steps": 600,
+    "refinement_ratio": 1.3333333333333333,
+    "cells_across_D": [
+      9,
+      12,
+      16
+    ],
+    "layers": 2,
+    "lip_box_mm": [
+      [
+        -6,
+        -6,
+        44
+      ],
+      [
+        6,
+        6,
+        50
+      ]
+    ],
+    "lip_cells": 3044,
+    "lip_volume_m3": 9.517909291e-07,
+    "turbulence_comparison_mm": [
+      [
+        -3,
+        -3,
+        44
+      ],
+      [
+        3,
+        3,
+        50
+      ]
+    ],
+    "alpha_packed": 0.63,
+    "restitution": 0.9,
+    "packing_pressure_Pa": 5,
+    "beta": 2,
+    "eps": 0.01,
+    "alphaMin": 1e-09,
+    "filter_mm": 8,
+    "blend": 0.05,
+    "parcel_maxCo": 0.5,
+    "window_start_fraction": 0.5,
+    "monitor_interval": 5,
+    "concurrent_jobs": 6,
+    "seed_offset": [
+      0,
+      7812
+    ],
+    "duration_U": 3,
+    "dt_U": {
+      "low": 0.002,
+      "high": 0.001
+    },
+    "tried_loadings": [
+      0.05,
+      0.01,
+      0.005,
+      0.001,
+      0.0002,
+      0.0001
+    ],
+    "statistical_weight_floor": 1e-09,
+    "retry_dt": 0.0011111111111111111,
+    "retry_case": "m50_0.3_high",
+    "extension_seconds": 15,
+    "projected_stations_m": [
+      0,
+      1,
+      1.5
+    ],
+    "measurement_windows_s": [
+      [
+        5,
+        10
+      ],
+      [
+        1.5,
+        3
+      ],
+      [
+        0.75,
+        1.5
+      ]
+    ],
+    "lower_inventory_mm": 10,
+    "gravity_axis": "z",
+    "pressure_gauge_bar": [
+      3,
+      0
+    ],
+    "wall_layer_mean": 1.97,
+    "seed_repeat_um": [
+      50,
+      200
+    ]
+  },
+  "references": {
+    "Cd": [
+      0.6,
+      0.82,
+      0.855
+    ],
+    "GCI_factor": 1.25,
+    "water_limit_pct": 0.5,
+    "particle_limit_pct": 1,
+    "settle_limit_pct": 2,
+    "Stokes_denominator": 18,
+    "significance_multiplier": 2
+  },
+  "tracer": {
+    "local_x_mm": -15,
+    "local_steps": 512,
+    "global_steps": 2048,
+    "global_stop_x_mm": 25,
+    "local_grid_mm": 0.25,
+    "global_grid_mm": [
+      2,
+      1,
+      1
+    ],
+    "local_seeding_mm": [
+      -14,
+      14,
+      30
+    ],
+    "neighbors": 4,
+    "gravity_m_s2": 1.635,
+    "seeds": [
+      7812,
+      1209
+    ],
+    "cuda_block_size": 256,
+    "small_batch_example": 262144,
+    "step_scales": [
+      1.0,
+      0.75,
+      0.5
+    ]
+  },
+  "plug": {
+    "porosity": [
+      0.35,
+      0.4,
+      0.45
+    ],
+    "Carman_Kozeny": 180,
+    "Ergun_inertial": 1.75,
+    "OpenFOAM_factor": 0.5,
+    "concurrent": 9,
+    "max_last50_range_pct": 2
+  }
+}

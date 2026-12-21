@@ -1,0 +1,10 @@
+work/
+archives/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.ruff_cache/
+results/tracks_*.npz
+!results/tracks_medium_50_1.0.npz
+!results/tracks_medium_1000_1.0.npz

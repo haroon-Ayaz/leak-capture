@@ -1,0 +1,10 @@
+# SI
+D: 0.100
+t: 0.008
+d: 0.003
+upstream_D: 10
+downstream_D: 5
+stub_d: 5
+nu: 1.0e-6
+rho: 1000
+pressure: 300000

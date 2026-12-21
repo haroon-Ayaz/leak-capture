@@ -1,0 +1,116 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh
+Date   : Dec 21 2026
+Time   : 00:00:21
+--> FOAM Warning :
+    From Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 552
+    PWD is not the cwd() - reverting to physical description
+I/O    : uncollated
+--> FOAM Warning :
+    From Foam::fileName Foam::cwd_L()
+    in file POSIX.C at line 552
+    PWD is not the cwd() - reverting to physical description
+Case   : /work/work/coarse
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning :
+    From static Foam::instantList Foam::timeSelector::select0(Foam::Time&, const Foam::argList&)
+    in file db/Time/timeSelector.C at line 258
+    No time specified or available, selecting 'constant'
+Create mesh for time = constant
+
+Check mesh...
+
+Time = constant
+
+Mesh stats
+    points:           19270
+    faces:            53092
+    internal faces:   48874
+    cells:            17036
+    faces per cell:   5.98532519371
+    boundary patches: 4
+    point zones:      1
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     15230
+    prisms:        1208
+    wedges:        0
+    pyramids:      0
+    tet wedges:    4
+    tetrahedra:    0
+    polyhedra:     594
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            4   20
+            5   24
+            6   146
+            7   180
+            8   30
+            9   126
+           10   4
+           12   60
+           15   4
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology
+                    wall     3974     4076  ok (non-closed singly connected)
+                   inlet      116      133  ok (non-closed singly connected)
+                  outlet      116      133  ok (non-closed singly connected)
+                    leak       12       21  ok (non-closed singly connected)
+                    ".*"     4218     4283      ok (closed singly connected)
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    No cellZones found.
+
+Checking basic pointZone addressing...
+               PointZone  PointsBoundingBox
+            frozenPoints       0(1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking geometry...
+    Overall domain bounding box (-1.00007253818 -0.0503767882156 -0.0502779532107) (0.500072705022 0.0503767882554 0.0729998464298)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-9.07143891487e-18 5.10864192467e-16 -2.91431840142e-16) OK.
+    Max cell openness = 3.12066295847e-16 OK.
+    Max aspect ratio = 5.77015951188 OK.
+    Minimum face area = 5.76251681386e-08. Maximum face area = 0.000205029488427.  Face area magnitudes OK.
+    Min volume = 2.70219232842e-11. Max volume = 1.76064648243e-06.  Total volume = 0.0116303074423.  Cell volumes OK.
+    Mesh non-orthogonality Max: 52.3688075092 average: 8.90209950027
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 1.42030598809 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
